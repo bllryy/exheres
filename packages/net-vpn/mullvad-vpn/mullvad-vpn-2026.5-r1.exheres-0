@@ -59,4 +59,8 @@ src_install() {
     edo mv "${IMAGE}/usr/local/share/zsh/site-functions/_mullvad" "${IMAGE}/usr/share/zsh/site-functions/"
     edo rmdir "${IMAGE}/usr/local/share/zsh/site-functions" "${IMAGE}/usr/local/share/zsh" \
         "${IMAGE}/usr/local/share" "${IMAGE}/usr/local"
+
+    newinitd "${FILES}"/mullvad-daemon.initd mullvad-daemon
+    newinitd "${FILES}"/mullvad-early-boot-blocking.initd mullvad-early-boot-blocking
+    newconfd "${FILES}"/mullvad-daemon.confd mullvad-daemon
 }

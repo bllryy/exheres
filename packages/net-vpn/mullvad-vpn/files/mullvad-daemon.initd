@@ -1,0 +1,25 @@
+#!/sbin/openrc-run
+# Copyright 2026 Lily Goscha <lilygoscha@gmail.com>
+# Distributed under the terms of the GNU General Public License v2
+# Based on upstream's mullvad-daemon.service
+
+description="Mullvad VPN daemon"
+command=/usr/bin/mullvad-daemon
+command_args="-vv --disable-stdout-timestamps"
+supervisor=supervise-daemon
+respawn_delay=1
+respawn_max=5
+respawn_period=20
+retry="${retry:-SIGTERM/30/SIGKILL/5}"
+
+export MULLVAD_RESOURCE_DIR="/opt/Mullvad VPN/resources/"
+if [ -n "${TALPID_DNS_MODULE}" ]; then
+	export TALPID_DNS_MODULE
+fi
+
+depend() {
+	need localmount
+	use logger
+	after net firewall mullvad-early-boot-blocking
+	before net-online
+}

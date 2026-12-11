@@ -1,0 +1,5 @@
+# /etc/conf.d/mullvad-daemon
+
+# DNS backend: static-file, resolvconf, systemd or network-manager.
+# Leave unset to let the daemon detect one.
+#TALPID_DNS_MODULE=""

@@ -1,0 +1,17 @@
+#!/sbin/openrc-run
+# Copyright 2026 Lily Goscha <lilygoscha@gmail.com>
+# Distributed under the terms of the GNU General Public License v2
+# Based on upstream's mullvad-early-boot-blocking.service
+
+description="Mullvad early boot network blocker"
+
+depend() {
+	need localmount
+	before net mullvad-daemon
+}
+
+start() {
+	ebegin "Blocking network traffic until the Mullvad daemon starts"
+	/usr/bin/mullvad-daemon -v --initialize-early-boot-firewall
+	eend $?
+}

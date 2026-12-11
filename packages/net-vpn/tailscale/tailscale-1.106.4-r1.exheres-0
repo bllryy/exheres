@@ -46,6 +46,9 @@ src_install() {
     insinto /etc/default
     newins systemd/tailscaled.defaults tailscaled
 
+    newinitd "${FILES}"/tailscaled.initd tailscaled
+    newconfd "${FILES}"/tailscaled.confd tailscaled
+
     if option systemd ; then
         install_systemd_files
     fi
