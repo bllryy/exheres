@@ -9,7 +9,7 @@ Create `/etc/paludis/repositories/bllry.conf`:
 ```ini
 format = e
 location = ${root}/var/db/paludis/repositories/bllry
-sync = git+https://codeberg.org/bllry/exheres.git
+sync = git+https://github.com/bllryy/exheres.git
 sync_options = --branch=main
 ```
 
