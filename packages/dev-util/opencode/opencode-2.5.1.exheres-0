@@ -1,0 +1,22 @@
+# Copyright 2026 Lily Goscha <lilygoscha@gmail.com>
+# Distributed under the terms of the GNU General Public License v2
+
+SUMMARY="The open source coding agent"
+HOMEPAGE="https://opencode.ai/"
+DOWNLOADS="https://github.com/anomalyco/${PN}/releases/download/v${PV}/${PN}-linux-x64.tar.gz -> ${PNV}-amd64.tar.gz"
+
+LICENCES="MIT"
+SLOT="0"
+PLATFORMS="~amd64"
+RESTRICT="mirror strip test"
+
+DEPENDENCIES="
+    suggestion:
+        dev-rust/ripgrep [[ description = [ Used in place of the embedded ripgrep when found in PATH ] ]]
+"
+
+WORK="${WORKBASE}"
+
+src_install() {
+    dobin ${PN}
+}

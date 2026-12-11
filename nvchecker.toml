@@ -150,6 +150,13 @@ use_max_release = true
 include_regex = "^v44\\.[0-9]+\\.[0-9]+$"
 prefix = "v"
 
+["dev-util/opencode"]
+source = "github"
+github = "anomalyco/opencode"
+use_max_release = true
+include_regex = "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+prefix = "v"
+
 ["dev-libs/libbpf"]
 source = "github"
 github = "libbpf/libbpf"
