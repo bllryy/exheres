@@ -28,7 +28,7 @@ DEPENDENCIES="
         sys-apps/pciutils
         sys-libs/zlib
         x11-dri/mesa
-        x11-libs/qtbase:6[gui][vulkan]
+        x11-libs/qtbase:6[>=6.8][gui][vulkan]
         x11-libs/qtnetworkauth:6
         x11-libs/qtsvg:6
 
